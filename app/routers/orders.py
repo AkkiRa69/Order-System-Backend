@@ -120,6 +120,17 @@ def create_order(payload: OrderCreate, db: Session = Depends(get_db)) -> dict:
     return _serialize_order(hydrated_order)
 
 
+@router.get("/", response_model=list[OrderResponse])
+def list_all_orders(db: Session = Depends(get_db)) -> list[dict]:
+    orders = (
+        db.query(Order)
+        .options(joinedload(Order.table), joinedload(Order.items))
+        .order_by(Order.id.desc())
+        .all()
+    )
+    return [_serialize_order(order) for order in orders]
+
+
 @router.get("/pending", response_model=list[OrderResponse])
 def list_pending_orders(db: Session = Depends(get_db)) -> list[dict]:
     orders = (

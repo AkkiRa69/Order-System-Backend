@@ -117,6 +117,13 @@ class RestaurantTableResponse(BaseModel):
             orm_mode = True
 
 
+class TableValidationResponse(BaseModel):
+    valid: bool
+    table_code: str
+    table_name: str | None
+    message: str
+
+
 class OrderItemCreate(BaseModel):
     product_id: int = Field(gt=0)
     quantity: int = Field(ge=1)
